@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 🎉 — Sanchith Varshan N M</title>
+
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    height: 100vh;
+    width: 100%;
+  }
+
+  .container {
+    text-align: center;
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+
+  h1 {
+    font-size: 64px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  p {
+    font-size: 24px;
+    margin-top: -10px;
+  }
+
+  @keyframes glow {
+    from {
+      text-shadow: 0 0 10px #ff4d4d, 0 0 20px #ff4d4d, 0 0 30px #ff4d4d;
+      color: #fff;
+    }
+    to {
+      text-shadow: 0 0 20px #00e6e6, 0 0 30px #00e6e6, 0 0 40px #00e6e6;
+      color: #0ff;
+    }
+  }
+
+  .fireworks {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🎆 Happy New Year 2026! 🎆</h1>
+    <p>Wishing you a bright year ahead 🥳</p>
+    <p>— Sanchith Varshan N M</p>
+
+    <footer style="position:absolute; bottom:10px; width:100%; text-align:center; font-size:14px; color:#888;">
+      © 2026 Sanchith Varshan N M
+    </footer>
+  </div>
+
+  <canvas class="fireworks"></canvas>
+
+<script>
+const canvas = document.querySelector(".fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+function random(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+class Particle {
+  constructor(x, y, color){
+    this.x = x;
+    this.y = y;
+    this.color = color;
+    this.radius = random(2,4);
+    this.speedX = random(-3,3);
+    this.speedY = random(-3,3);
+    this.alpha = 1;
+  }
+  
+  update(){
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.alpha -= 0.02;
+  }
+  
+  draw(){
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+let particles = [];
+
+function createFirework(x,y){
+  const colors = ["#ff4d4d","#00e6e6","#ffcc00","#ff66ff"];
+  for(let i=0;i<80;i++){
+    particles.push(new Particle(x,y, colors[Math.floor(random(0,colors.length))]));
+  }
+}
+
+function animate(){
+  ctx.fillStyle = "rgba(0,0,0,0.15)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  
+  for(let i = particles.length-1; i>=0; i--){
+    particles[i].update();
+    particles[i].draw();
+    if(particles[i].alpha <= 0){
+      particles.splice(i,1);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+addEventListener("click", (e) => {
+  createFirework(e.clientX, e.clientY);
+});
+
+animate();
+</script>
+
+</body>
+</html>
